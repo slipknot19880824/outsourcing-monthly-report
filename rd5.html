@@ -121,4 +121,11 @@
     });
   });
   sync();
+})();</script><script>/* V2：列印／存 PDF 時自動展開所有收合區塊 */
+(function(){
+  function openAll(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;d.setAttribute('data-print-opened','1');});}
+  function restore(){document.querySelectorAll('details[data-print-opened]').forEach(function(d){d.open=false;d.removeAttribute('data-print-opened');});}
+  window.addEventListener('beforeprint',openAll);
+  window.addEventListener('afterprint',restore);
+  if(window.matchMedia){var mq=window.matchMedia('print');if(mq.addEventListener)mq.addEventListener('change',function(e){e.matches?openAll():restore();});}
 })();</script></body></html>
